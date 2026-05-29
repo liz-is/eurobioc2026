@@ -14,35 +14,81 @@ format:
 
 ## Environmental impacts of computing
 
-![](images/energy){.absolute top="100" left="30" width="400"}
+![](images/energy){.absolute top="100" left="30" width="400" fig-alt="Graph showing an increase in global data centre energy usage from around 250 TWh in 2020 to around 400 TWh in 2024, and a steeper predicted increase up to almost 1000 TWh in 2030"}
 ![](images/resources){.absolute top="100" right="30" width="400"}
 ![](images/water){.absolute bottom="0" left="30" width="400"}
 ![](images/ewaste.jpg){.absolute bottom="0" right="30" width="400"}
 
+:::{.notes}
+
+Computing impacts the environment in multiple ways:
+* Data centres use large amounts of energy, and this is predicted to increase due to demand for things like AI
+* Data centres also require water for cooling, which can contribute to water stress and drought
+* Producing the hardware that fills these data centres requires mining for metals to make the hardware components
+* Finally, electronic waste has to be disposed of, and if not done properly this can also adversely affect the environment
+It might seem that our individual contributions are quite small, compared to those of tech giants like Amazon or Google
+However, I believe we can all contribute to reducing these environmental impacts
+In particular, researchers and open source developers can have more freedom to experiment with new ways of doing things, compared to industry
+Also, Bioconductor is really beginner-friendly, so it's often a novice's first exposure to programming and data analysis
+That means we have the opportunity to set people up with good habits from the start
+
+:::
+
 ## What can we do?
 
-![](images/principles)
+![](images/principles){fig-align="center"}
 
 . . . 
 
 **Sufficiency**: do the minimal amount of computing required
 
+:::{.notes}
+So, what can we do, as package developers, to increase the sustainability of bioinformatics?
+The Green Software Foundation defines three key principles to reduce environmental impact:
+* Energy efficiency - using less electricity to do the same analysis task
+* Hardware efficiency - using existing hardware well, to avoid buying more hardware
+* Carbon awareness - making use of renewable energy, when we can
+I'd add one more principle to this, which might be even more important:
+* Sufficiency: doing the minimal amount of computing required
+:::
+
 ## Developer workflow
 
-* Carbon awareness
-  * Choose a resource or region with green electricity
+. . . 
+
 * Sufficiency
   * Minimal examples
   * Minimal CI workflows (OS, R version, ...)
+  * Efficient use of AI coding assistants 
+* Carbon awareness
+  * Choose a resource or region with green electricity
+
+:::{.notes}
+To talk about how to apply these principles in practice, I'm going to separate them into those that are most relevant to the developer workflow, and those that are most relevant to the package code itself.
+Starting with the developer workflow, the principles that come into play here are sufficiency and carbon awareness.
+Sufficiency can mean ensuring that examples used in your tests and vignettes are as small as possible to be useful (which you're probably already doing)
+It can also mean looking at other aspects of your developer workflow
+For example, if you run your own continuous integration workflows using something like Github Actions, in addition to the Bioconductor Build System, it's really easy to run these on lots of different combinations of OS, R version, etc, on every push. But that's probably overkill, and a smaller subset could be used. 
+If you use AI coding assistants, these can be configured to be more efficient - using smaller models for simple tasks, asking before doing things that are computationally intensive, and so on.
+Carbon awareness isn't something that comes up much, to be honest.
+Most of us don't have much control over the electricity sources we're using.
+However, if you're using HPC or cloud computing, you may be able to choose to run your code at a time or place with greener electricity
+:::
 
 ## User-facing code
 
 * Hardware efficiency
   * Memory usage
-  * Effective parallelisation
   * Appropriate HPC/cloud resource requests
 * Energy efficiency
   * Code optimisation 
+
+:::{.notes}
+I think bigger impacts can come from looking at the user-facing package code itself.
+Improving hardware efficiency might mean optimising your package to use less memory.
+But it might also just mean providing clear documentation for your users about what resources are required to use the package, so that they can make appropriate resource requests and effectively use any parallelisation strategies your package includes.
+Energy efficiency mainly comes down to optimising your package's code.
+:::
 
 ## Code profiling
 
@@ -50,61 +96,96 @@ Where are the bottlenecks?
 
 ```r
 library(profvis)
-source("scripts/profiling_example.R")
-profvis(top_level())
-```
-
-## Code profiling
-
-![](images/profvis)
-
-## Code profiling
-
-```r
 profvis({
   x <- integer()
   for (i in 1:10000){
-  x <- c(x, i)
+    x <- c(x, i)
   }
 })
 
 ```
 
+:::{.notes}
+Before optimising your code, it's important to identify where the biggest opportunities for optimisation are.
+There's a nice package called `profvis` that can help with this.
+In this simple example, I'm using it to measure the time and memory usage of creating a long vector using a for loop.
+:::
+
 ## Code profiling
 
 ![](images/profvis_memory)
 
+:::{.notes}
+Here's a screenshot of what the `profvis` widget output looks like for that snippet.
+We can see that pretty much all the time is taken in repeatedly adding integers to the vector.
+The initial vector creation is so fast it doesn't even show up.
+We can also see that memory is being both allocated and released, and some of the time is being spent in the garbage collector.
+This is because each call to `c()` creates a new copy of `x`. 
+So this is a deliberately inefficient example, just to illustrate how profiling works.
+:::
 
 ## Code optimisation
 
 Non-exhaustive list of ideas:
 
-* Find a faster existing function (e.g. that uses `RCpp`)
-* Do less - use a more specialised function
 * Vectorisation
 * Avoid copies
+* Find a faster existing function (e.g. that uses `RCpp`)
+* Do less - use a more specialised function
+
+:::{.notes}
+Once you've identified the bottlenecks in your code, what can you do to make your code more efficient?
+The best ways to do this will depend a lot on whay exactly your code is doing, so this is just a few ideas.
+Vectorisation, and avoiding making copies of data, are always good to do. I think these are often mentioned early on in learning R.
+If there's a particular function that's slow, you could look for a faster function that does the same thing - for example, `fread` from the `data.table` package is much faster than `read.csv` on large files.
+You can also chose a function that does less - something that's more specialised.
+For example, if you have a data frame but you're passing it to a function that coerces it to a mtrix, you might be better off looking for a fucntion that works on data frames directly. 
+:::
 
 ## Caveats
 
-* Premature optimisation
-* Focus on biggest impact areas
 * Can make code harder to understand
 * Can increase maintenance burden
+* Avoid premature optimisation
+* Focus on biggest impact areas
 
-## Next steps?
+:::{.notes}
+There are of course some trade offs to optimisation.
+It can make the code harder to understand, or can increase the maintenance burden if you're introducing additional dependencies or custom implementations.
+It also takes extra time.
+Therefore, it's important not to optimise prematurely - get the code working and doing the right thing first.
+You also don't need to optimise everything. Focus on the areas that will make the biggest difference.
+We all have limited time, so use it wisely.
+:::
+
+## How to start?
 
 * Review your development workflow
 * Document how to use your package efficiently
 * Profile your package code
 * Try one optimisation
 
+:::{.r-stack }
 Want to collaborate? Get in touch!
+:::
 
+:::{.r-stack}
 <liz.ing-simmons@kcl.ac.uk>
+:::
+
+:::{.notes}
+I hope that's given you a few ideas of how you might be able to work more sustainably.
+If you're feeling inspired, I'd encourage you to try one of these next steps after the conference:
+reviewing your development workflow, making sure your documentation explains how to use your package efficiently, profiling your code, or implementing one optimisation.
+My NetDRIVE funding covers some of my time to help with these kind of package improvements, so if you're interested in collaborating on this or discussing further, please get in touch. 
+My email is on the slides, or please come and talk to me over the next few days.
+Thank you!
+:::
 
 ## Resources
 
 * [Adopting a more rational use of Continuous Integration](https://imperialcollegelondon.github.io/RSEBlog/2024/06/26/adopting-a-more-rational-use-of-continuous-integration-with-github-actions/)
+* [Low-energy AI guidance](https://andrewswinston.substack.com/p/ai-uses-a-lot-of-energy-some-of-it)
 * Advanced R - [Measuring performance](https://adv-r.hadley.nz/perf-measure.html) and [Improving performance](https://adv-r.hadley.nz/perf-improve.html) chapters
 * [Profiling tutorial](https://warwick-stats-resources.github.io/r-programming-2025/content/06-profiling/)
 * [Efficient R](https://csgillespie.github.io/efficientR/index.html)
