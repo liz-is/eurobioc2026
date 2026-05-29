@@ -1,0 +1,124 @@
+---
+title: "Environmental sustainability for computational research"
+subtitle: "What can Bioconductor developers do?"
+author: 
+  name: "Liz Ing-Simmons"
+  email: liz.ing-simmons@kcl.ac.uk
+format: 
+  revealjs:
+    slide-number: true
+    css: styles.css
+    revealjs-plugins:
+      - a11y
+---
+
+## Environmental impacts of computing
+
+![](images/energy){.absolute top="100" left="30" width="400"}
+![](images/resources){.absolute top="100" right="30" width="400"}
+![](images/water){.absolute bottom="0" left="30" width="400"}
+![](images/ewaste.jpg){.absolute bottom="0" right="30" width="400"}
+
+## What can we do?
+
+![](images/principles)
+
+. . . 
+
+**Sufficiency**: do the minimal amount of computing required
+
+## Developer workflow
+
+* Carbon awareness
+  * Choose a resource or region with green electricity
+* Sufficiency
+  * Minimal examples
+  * Minimal CI workflows (OS, R version, ...)
+
+## User-facing code
+
+* Hardware efficiency
+  * Memory usage
+  * Effective parallelisation
+  * Appropriate HPC/cloud resource requests
+* Energy efficiency
+  * Code optimisation 
+
+## Code profiling
+
+Where are the bottlenecks?
+
+```r
+library(profvis)
+source("scripts/profiling_example.R")
+profvis(top_level())
+```
+
+## Code profiling
+
+![](images/profvis)
+
+## Code profiling
+
+```r
+profvis({
+  x <- integer()
+  for (i in 1:10000){
+  x <- c(x, i)
+  }
+})
+
+```
+
+## Code profiling
+
+![](images/profvis_memory)
+
+
+## Code optimisation
+
+Non-exhaustive list of ideas:
+
+* Find a faster existing function (e.g. that uses `RCpp`)
+* Do less - use a more specialised function
+* Vectorisation
+* Avoid copies
+
+## Caveats
+
+* Premature optimisation
+* Focus on biggest impact areas
+* Can make code harder to understand
+* Can increase maintenance burden
+
+## Next steps?
+
+* Review your development workflow
+* Document how to use your package efficiently
+* Profile your package code
+* Try one optimisation
+
+Want to collaborate? Get in touch!
+
+<liz.ing-simmons@kcl.ac.uk>
+
+## Resources
+
+* [Adopting a more rational use of Continuous Integration](https://imperialcollegelondon.github.io/RSEBlog/2024/06/26/adopting-a-more-rational-use-of-continuous-integration-with-github-actions/)
+* Advanced R - [Measuring performance](https://adv-r.hadley.nz/perf-measure.html) and [Improving performance](https://adv-r.hadley.nz/perf-improve.html) chapters
+* [Profiling tutorial](https://warwick-stats-resources.github.io/r-programming-2025/content/06-profiling/)
+* [Efficient R](https://csgillespie.github.io/efficientR/index.html)
+* [The R Inferno](https://www.burns-stat.com/documents/books/the-r-inferno/)
+
+## Image credits
+
+* Energy: [Nature](https://www.nature.com/articles/d41586-025-01113-z)
+* Water: [ITV/PA](https://www.itv.com/news/2023-05-11/seven-regions-in-england-facing-severe-water-stress-this-decade)
+* Resources: [Dillon Marsh, "For what it's worth"](https://www.dillonmarsh.com/for-what-its-worth)
+* E-waste: [Muntaka Chasant](https://commons.wikimedia.org/w/index.php?curid=75834080), CC BY-SA 4.0
+* Green Software Principles: [Green Software Foundation](https://learn.greensoftware.foundation/introduction)
+
+
+
+
+
