@@ -16,9 +16,9 @@ format:
 ## Environmental impacts of computing
 
 ![](images/energy){.absolute top="100" left="30" width="400" fig-alt="Graph showing an increase in global data centre energy usage from around 250 TWh in 2020 to around 400 TWh in 2024, and a steeper predicted increase up to almost 1000 TWh in 2030"}
-![](images/resources){.absolute top="100" right="30" width="400"}
-![](images/water){.absolute bottom="0" left="30" width="400"}
-![](images/ewaste.jpg){.absolute bottom="0" right="30" width="400"}
+![](images/resources){.absolute top="100" right="30" width="400" fig-alt="Artwork by Dillon Marsh, showing a photo of a copper mine containing a realistic CGI ball of copper."}
+![](images/water){.absolute bottom="0" left="30" width="400" fig-alt="Photograph of a river feeding into a reservoir, with a low water level that reveals an old stone bridge in addition to a modern bridge."}
+![](images/ewaste.jpg){.absolute bottom="0" right="30" width="400" fig-alt="Close-up photograph of electronic waste on the ground, including a computer mouse several and broken circuit boards."}
 
 :::{.notes}
 
@@ -37,7 +37,7 @@ That means we have the opportunity to set people up with good habits from the st
 
 ## What can we do?
 
-![](images/principles){fig-align="center"}
+![](images/principles){fig-align="center" fig-alt="Diagram with the text 'Green software principles' above and the three principles illustrated below. 'Energy efficiency' is illustrated with a battery-like diagram, 'Hardware efficiency' with a computer-like diagrm, and 'Carbon awareness' is illustrated with a small bar chart, with one dark grey bar labelled 'CO2', and a larger green bar. The diagram also includes the Green Software Foundation logo."}
 
 . . . 
 
