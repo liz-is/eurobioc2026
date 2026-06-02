@@ -1752,9 +1752,13 @@ display:block!important;
 <li>Sufficiency
 <ul>
 <li>Minimal examples</li>
-<li>Minimal CI workflows (OS, R version, …)</li>
+<li>Minimal CI workflows</li>
 <li>Efficient use of AI coding assistants</li>
 </ul></li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
 <li>Carbon awareness
 <ul>
 <li>Choose a resource or region with green electricity</li>
@@ -1783,13 +1787,16 @@ display:block!important;
 <li>Memory usage</li>
 <li>Appropriate HPC/cloud resource requests</li>
 </ul></li>
+</ul>
+<div class="fragment">
+<ul>
 <li>Energy efficiency
 <ul>
 <li>Code optimisation</li>
 </ul></li>
 </ul>
 <aside class="notes">
-<p>I think bigger impacts can come from looking at the user-facing package code itself. Improving hardware efficiency might mean optimising your package to use less memory. But it might also just mean providing clear documentation for your users about what resources are required to use the package, so that they can make appropriate resource requests and effectively use any parallelisation strategies your package includes. Energy efficiency mainly comes down to optimising your package’s code.</p>
+<p>I think bigger impacts can come from looking at the user-facing package code itself. Improving hardware efficiency might mean optimising your package to use less memory. But it might also just mean providing clear documentation for your users about what resources are required to use the package, so that they can make appropriate resource requests and effectively use any parallelisation strategies your package includes. Energy efficiency mainly comes down to optimising your package’s code. This can be complicated, so I’m going to talk about it in a bit more depth.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1801,6 +1808,7 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+</div>
 </section>
 <section id="code-profiling" class="slide level2">
 <h2>Code profiling</h2>
@@ -1813,7 +1821,7 @@ display:block!important;
 <span id="cb1-6"><a href></a>  }</span>
 <span id="cb1-7"><a href></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
-<p>Before optimising your code, it’s important to identify where the biggest opportunities for optimisation are. There’s a nice package called <code>profvis</code> that can help with this. In this simple example, I’m using it to measure the time and memory usage of creating a long vector using a for loop.</p>
+<p>In order to optimise your code, you should first identify where the biggest opportunities for optimisation are. There’s a nice package called <code>profvis</code> that can help with this. In this simple example, I’m using it to measure the time and memory usage of creating a long vector using a for loop. If you run this in RStudio you get an interactive widget output.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1853,7 +1861,7 @@ display:block!important;
 <li>Do less - use a more specialised function</li>
 </ul>
 <aside class="notes">
-<p>Once you’ve identified the bottlenecks in your code, what can you do to make your code more efficient? The best ways to do this will depend a lot on whay exactly your code is doing, so this is just a few ideas. Vectorisation, and avoiding making copies of data, are always good to do. I think these are often mentioned early on in learning R. If there’s a particular function that’s slow, you could look for a faster function that does the same thing - for example, <code>fread</code> from the <code>data.table</code> package is much faster than <code>read.csv</code> on large files. You can also chose a function that does less - something that’s more specialised. For example, if you have a data frame but you’re passing it to a function that coerces it to a mtrix, you might be better off looking for a fucntion that works on data frames directly.</p>
+<p>Once you’ve identified the bottlenecks in your code, what can you do to make your code more efficient? The best ways to do this will depend a lot on what exactly your code is doing, so this is just a few ideas. Vectorisation, and avoiding making copies of data, are always good to do, and again many packages will already be doing this. If there’s a particular function that’s slow, you could look for a faster function that does the same thing - for example, <code>fread</code> from the <code>data.table</code> package is much faster than <code>read.csv</code> on large files. You can also chose a function that does less - something that’s more specialised. For example, if you have a matrix but you’re passing it to a function that coerces it to a data frame, you might be better off looking for a function that works on matrices directly.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1903,7 +1911,7 @@ display:block!important;
 <p><a href="mailto:liz.ing-simmons@kcl.ac.uk" class="email">liz.ing-simmons@kcl.ac.uk</a></p>
 </div>
 <aside class="notes">
-<p>I hope that’s given you a few ideas of how you might be able to work more sustainably. If you’re feeling inspired, I’d encourage you to try one of these next steps after the conference: reviewing your development workflow, making sure your documentation explains how to use your package efficiently, profiling your code, or implementing one optimisation. My NetDRIVE funding covers some of my time to help with these kind of package improvements, so if you’re interested in collaborating on this or discussing further, please get in touch. My email is on the slides, or please come and talk to me over the next few days. Thank you!</p>
+<p>I hope that’s given you a few ideas of how you might be able to work more sustainably, and why this matters. If you’re feeling inspired, I’d encourage you to try one of these next steps after the conference: reviewing your development workflow, making sure your documentation explains how to use your package efficiently, profiling your code, or implementing one optimisation. In the online version of the slides, I’ve put links to some resources that might help with these. My NetDRIVE funding covers some of my time to help with these kind of package improvements, so if you’re interested in collaborating on this or discussing further, please get in touch. My email is on the slides, or please come and talk to me over the next few days. Thank you!</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1919,12 +1927,12 @@ display:block!important;
 <section id="resources" class="slide level2">
 <h2>Resources</h2>
 <ul>
+<li><a href="https://forum.escs-community.org">Environmental Sustainability for Computational Science forum</a></li>
 <li><a href="https://imperialcollegelondon.github.io/RSEBlog/2024/06/26/adopting-a-more-rational-use-of-continuous-integration-with-github-actions/">Adopting a more rational use of Continuous Integration</a></li>
 <li><a href="https://andrewswinston.substack.com/p/ai-uses-a-lot-of-energy-some-of-it">Low-energy AI guidance</a></li>
-<li>Advanced R - <a href="https://adv-r.hadley.nz/perf-measure.html">Measuring performance</a> and <a href="https://adv-r.hadley.nz/perf-improve.html">Improving performance</a> chapters</li>
 <li><a href="https://warwick-stats-resources.github.io/r-programming-2025/content/06-profiling/">Profiling tutorial</a></li>
+<li>Advanced R - <a href="https://adv-r.hadley.nz/perf-measure.html">Measuring performance</a> and <a href="https://adv-r.hadley.nz/perf-improve.html">Improving performance</a> chapters</li>
 <li><a href="https://csgillespie.github.io/efficientR/index.html">Efficient R</a></li>
-<li><a href="https://www.burns-stat.com/documents/books/the-r-inferno/">The R Inferno</a></li>
 </ul>
 </section>
 <section id="image-credits" class="slide level2">
@@ -1941,7 +1949,7 @@ display:block!important;
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-
+<p>liz-is.github.io/eurobioc2026</p>
 </div>
 </div></div>
 
